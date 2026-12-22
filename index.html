@@ -4,85 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Approved Holdings Limited</title>
-<meta name="description" content="Approved Holdings Limited owns and runs a small group of UK businesses and builds Workbench, the bookkeeping and reconciliation tool they run on.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
-<style>
-/* Layout idea: a letterhead. Statement on the left, the company's register particulars on the right, one rule between sections. */
-:root{
-  --paper:#f4f6f9; --surface:#ffffff; --ink:#111a2b; --muted:#56627a; --rule:#d5dbe6;
-  --accent:#1f3f8f; --accent-ink:#ffffff; --glow:rgba(31,63,143,.10);
-  --display:"Newsreader",Georgia,"Times New Roman",serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  color-scheme:dark;
-  --paper:#0b1220; --surface:#121c30; --ink:#eef2fa; --muted:#9aa8c2; --rule:#26334d;
-  --accent:#8fb0ff; --accent-ink:#0b1220; --glow:rgba(96,140,255,.22);
-}}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#0b1220; --surface:#121c30; --ink:#eef2fa; --muted:#9aa8c2; --rule:#26334d;
-  --accent:#8fb0ff; --accent-ink:#0b1220; --glow:rgba(96,140,255,.22);
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);
-  background-image:radial-gradient(900px 420px at 85% -80px,var(--glow),transparent 70%);background-repeat:no-repeat}
-a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
-header.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:28px 0;border-bottom:1px solid var(--rule)}
-.mark{font:600 15px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none}
-.mark span{color:var(--accent)}
-header.top nav{display:flex;gap:24px;font-size:15px}
-header.top nav a{color:var(--muted);text-decoration:none}
-header.top nav a:hover{color:var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;padding:72px 0 64px;align-items:start}
-h1{font:500 clamp(34px,5vw,54px)/1.08 var(--display);letter-spacing:-.015em;margin:0 0 24px;text-wrap:balance}
-.lede{font-size:19px;color:var(--muted);max-width:34em;margin:0 0 28px}
-.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:500;padding:12px 20px;border-radius:4px}
-.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.particulars{background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:4px;padding:24px 24px 8px}
-.particulars h2{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
-.particulars dl{margin:0}
-.particulars div{padding:12px 0;border-top:1px solid var(--rule)}
-.particulars dt{font-size:13px;color:var(--muted)}
-.particulars dd{margin:2px 0 0;font:400 15px/1.45 var(--mono)}
-section.band{border-top:1px solid var(--rule);padding:56px 0}
-section.band>h2{font:500 30px/1.15 var(--display);margin:0 0 32px;text-wrap:balance}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
-.cols h3{font:600 17px/1.3 var(--body);margin:0 0 8px}
-.cols p{margin:0;color:var(--muted)}
-.cols .n{font:400 13px/1 var(--mono);color:var(--accent);display:block;margin-bottom:14px}
-.contact{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:center}
-.contact p{margin:0;color:var(--muted);max-width:34em}
-.contact .addr{font:400 20px/1.4 var(--mono)}
-footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--muted);font-size:14px}
-footer p{margin:0 0 6px;max-width:70em}
-.tbc{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--glow) 6px 12px);outline:1px dashed var(--accent);outline-offset:2px;border-radius:2px;padding:0 4px;color:var(--ink)}
-@media (max-width:760px){
-  .hero,.contact{grid-template-columns:1fr;gap:32px}.hero{padding:48px 0}
-  .cols{grid-template-columns:1fr;gap:28px}
-  .wrap{padding:0 20px}
-}
-</style>
+<meta name="description" content="Approved Holdings Limited is a private UK company, number 11681620, working on technology that keeps information and energy close to the people who use them.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://approved-holdings.com/">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Approved Holdings Limited">
+<meta property="og:title" content="Approved Holdings Limited">
+<meta property="og:description" content="Technology that keeps information and energy close to the people who use them.">
+<meta property="og:url" content="https://approved-holdings.com/">
+<meta property="og:image" content="https://approved-holdings.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="ref"><div class="wrap"><span>Approved Holdings Limited</span><span>Registered in England and Wales, no. 11681620</span></div></div>
 <div class="wrap">
 <header class="top">
-  <a class="mark" href="/">Approved <span>Holdings</span></a>
-  <nav><a href="#what">What we do</a><a href="#workbench">Workbench</a><a href="#contact">Contact</a></nav>
+  <a class="mark" href="./"><img src="favicon.svg" alt="" width="32" height="32">Approved Holdings</a>
+  <nav aria-label="Sections"><a href="#why">Why we do this</a><a href="#community">Community labs</a><a href="#checking">Checking who we are</a><a href="#products">Sign in</a><a class="knock" href="#contact">Work with us</a></nav>
 </header>
-<main>
+<main id="main">
 <div class="hero">
   <div>
-    <h1>We own and run a small group of UK businesses, and build the software that keeps their books.</h1>
-    <p class="lede">Approved Holdings Limited is a private UK company. It holds a small number of businesses and builds Workbench, the bookkeeping and reconciliation tool they run on.</p>
-    <div class="actions"><a class="btn" href="#contact">Get in touch</a><a class="btn ghost" href="#workbench">About Workbench</a></div>
+    <h1>We build technology that keeps information and energy close to the people who use them.</h1>
+    <p class="lede">Approved Holdings Limited is a private UK company. We work where computing, energy and everyday business meet, and we run our own servers in the UK.</p>
+    <div class="actions"><a class="btn" href="#why">Why we do this</a><a class="btn ghost" href="#contact">Work with us</a></div>
   </div>
   <aside class="particulars" aria-label="Company particulars">
     <h2>Company particulars</h2>
@@ -93,34 +43,106 @@ footer p{margin:0 0 6px;max-width:70em}
       <div><dt>Registered office</dt><dd>36 Fifth Avenue, Havant, Hampshire, PO9 2PL</dd></div>
       <div><dt>Incorporated</dt><dd>16 November 2018</dd></div>
     </dl>
+    <p class="more"><a href="https://find-and-update.company-information.service.gov.uk/company/11681620" rel="noopener">See our record at Companies House</a></p>
   </aside>
 </div>
-<section class="band" id="what">
+
+<section class="band" id="why">
+  <h2>Why we are doing this</h2>
+  <div class="why">
+    <p>Computing and AI take more power, more data and more money every year, and most of it runs a long way from the people it is for. At the same time it is getting harder to know which figures and which facts to believe.</p>
+    <p>Most people would agree that both need putting right. Few companies are rewarded for doing it. We have chosen to do it anyway.</p>
+  </div>
+  <div class="split values">
+    <div>
+      <h3>What we value</h3>
+      <ul class="facts">
+        <li><b>Truth you can check</b><span>We never dress up a guess as a measurement, and we show how we got there.</span></li>
+        <li><b>Using less</b><span>Less power, less data sent, less heat wasted, and a record of what each piece of work really costs.</span></li>
+        <li><b>Standing on more than one leg</b><span>Resilience matters as much as efficiency. We do not cure reliance on one thing by relying on another.</span></li>
+        <li><b>Consent and conscience</b><span>We read only what people have agreed to, and a tick in a box is not enough to make something right.</span></li>
+        <li><b>Room for everyone</b><span>We design in the open for whole communities, so that those with the least can gain the most.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>What does not drive us</h3>
+      <ul class="facts not">
+        <li><b>Your attention</b><span>We are not trying to keep you looking at a screen.</span></li>
+        <li><b>The AI race</b><span>We are not out to build the biggest model, or to add AI where it does not help.</span></li>
+        <li><b>Your data</b><span>We do not sell it, and we do not build advertising profiles from it.</span></li>
+        <li><b>Money first</b><span>The work has to pay its way, but profit is not the reason we do it.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
   <h2>What we do</h2>
   <div class="cols">
-    <div><span class="n">01</span><h3>Own and run businesses</h3><p>We hold and operate a small number of UK businesses, and we are involved in running each of them day to day.</p></div>
-    <div><span class="n">02</span><h3>Build our own tools</h3><p>We write the software our businesses depend on, starting with the books. We use it ourselves before anyone else does.</p></div>
-    <div><span class="n">03</span><h3>Work with a few small firms</h3><p>A few small firms outside the group use Workbench for their bookkeeping too.</p></div>
+    <div><h3>Information you can trust</h3><p>Homes and small firms make decisions every day from figures they cannot check. We build software that shows where a figure came from, so the people relying on it can judge it for themselves.</p></div>
+    <div><h3>Energy used where it is made</h3><p>More power is being generated on roofs and stored in garages. We work on how buildings, and the neighbours around them, can understand that power and make good use of it.</p></div>
+    <div><h3>AI that answers to people</h3><p>AI is most useful when it has good information, clear limits and someone in charge of it. We design for that from the start, and keep a record of what it does.</p></div>
   </div>
 </section>
-<section class="band" id="workbench">
-  <h2>Workbench</h2>
-  <div class="contact">
-    <p>Workbench brings a business's bank transactions and accounting records into one place and reconciles them, so the books stay current and every figure can be traced to where it came from. Each business's data is kept apart from the others.</p>
-    <div class="actions"><a class="btn ghost" href="https://workbench.jon-trading.com/">Sign in to Workbench</a></div>
+
+<section class="band" id="community">
+  <h2>Community labs</h2>
+  <div class="split">
+    <div>
+      <p>The usual answer to more computing is a bigger data centre, further away, drawing more from the grid. We think neighbours can do better together. A community lab is a small data node, owned and used locally, running on power generated where it stands.</p>
+      <p>A street, a village or a business park could have one, and share its solar power, its storage and its computing as one system. Each home and each firm keeps its own records, and everyone gains from what is spare.</p>
+    </div>
+    <ul class="facts">
+      <li><b>Shared power</b><span>Solar generation and batteries that serve the people around them.</span></li>
+      <li><b>Shared computing</b><span>Heavy work is done nearby, at the times when local power is plentiful.</span></li>
+      <li><b>No single point of failure</b><span>Designed so that a community never hangs on one box, one link or one company.</span></li>
+    </ul>
   </div>
 </section>
+
+<section class="band" id="products">
+  <h2>Our products</h2>
+  <div class="apps">
+    <a class="app" href="https://workbench.jon-trading.com/" rel="noopener"><b>Workbench</b><span>Sign in</span></a>
+    <a class="app" href="https://energy.jon-trading.com/" rel="noopener"><b>Energy Intelligence</b><span>Sign in</span></a>
+    <a class="app" href="https://global.jon-trading.com/" rel="noopener"><b>Global Intelligence</b><span>Sign in</span></a>
+    <div class="app"><b>Lab Control Centre</b><i>In-house</i></div>
+  </div>
+  <p class="note">Accounts are by invitation. The Lab Control Centre is how we run our own servers and everything on them.</p>
+</section>
+
 <section class="band" id="contact">
-  <h2>Contact</h2>
-  <div class="contact">
-    <p>For enquiries about the company, about Workbench, or from a supplier we have approached, write to us and a director will reply.</p>
-    <div class="addr"><a href="mailto:enquiries@approved-holdings.com">enquiries@approved-holdings.com</a></div>
+  <div class="invite">
+    <h2>Work with us</h2>
+    <p class="say">We would like to hear from you. If something here is close to what you do, what you need or what you are curious about, write and tell us. A director reads every message and will reply.</p>
+    <ul class="doors">
+      <li><b>Work together</b><span>You make something that fits alongside this, or you have a skill or an idea you think belongs here.</span><a href="mailto:enquiries@approved-holdings.com?subject=Working%20together">Suggest working together</a></li>
+      <li><b>Bring a place</b><span>You look after a building, a street or a business park, and you are thinking about its energy and computing.</span><a href="mailto:enquiries@approved-holdings.com?subject=A%20place%20to%20talk%20about">Tell us about it</a></li>
+      <li><b>Know more</b><span>You are a supplier, a neighbour or simply interested, and you have a question.</span><a href="mailto:enquiries@approved-holdings.com?subject=A%20question">Ask us anything</a></li>
+    </ul>
+    <p class="addr"><a href="mailto:enquiries@approved-holdings.com">enquiries@approved-holdings.com</a></p>
   </div>
 </section>
+
+<section class="band" id="checking">
+  <h2>Checking who we are</h2>
+  <div class="split">
+    <div>
+      <p>If we have applied for an account with you, or asked to connect to your service, this is where to confirm who you are dealing with.</p>
+      <p>Our filed accounts and company record are public at <a href="https://find-and-update.company-information.service.gov.uk/company/11681620" rel="noopener">Companies House</a>. How we handle personal information is set out in our <a href="privacy.html">privacy notice</a>. For anything else you need for your checks, write to us and a director will reply.</p>
+    </div>
+    <ul class="facts">
+      <li><b>Company number</b><span>11681620, registered in England and Wales</span></li>
+      <li><b>Security reports</b><span>enquiries@approved-holdings.com</span></li>
+    </ul>
+  </div>
+</section>
+
 </main>
 <footer>
   <p>Approved Holdings Limited. Registered in England and Wales, company number 11681620. Registered office: 36 Fifth Avenue, Havant, Hampshire, PO9 2PL.</p>
   <p>&copy; 2026 Approved Holdings Limited.</p>
+  <nav aria-label="Footer"><a href="privacy.html">Privacy notice</a><a href="https://find-and-update.company-information.service.gov.uk/company/11681620" rel="noopener">Companies House record</a></nav>
 </footer>
 </div>
 </body>

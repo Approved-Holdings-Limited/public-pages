@@ -1,9 +1,11 @@
-# public-pages
+# approved-holdings.com
 
-The public page for Approved Holdings Limited, served by GitHub Pages from `main` at approved-holdings.com.
+The public site of Approved Holdings Limited. Plain files, no build step, served by GitHub Pages from `main`.
 
-- `index.html`: the whole page, one self-contained file.
-- `CNAME`: the custom domain GitHub Pages serves.
-- `.nojekyll`: serve the files as they are.
+- Pages: `index.html`, `privacy.html`, `404.html`. Look: `assets/site.css` (change the tokens at the top).
+- The company's facts, and what must and must never appear: `site.json`.
+- The rules a public page has to pass: `tools/check_site.py`. Run `python3 tools/check_site.py` before a pull request; it also runs on every pull request.
+- A line nobody has confirmed is wrapped in `data-tbc`. It shows hatched, and the check refuses to publish it. Only the site's owner confirms a fact.
+- `main` is the live site. Change it by pull request; the merge is the publish.
 
-Changes arrive by pull request. Nothing here reaches the estate: it is a static page with no back end.
+For another site: copy `tools/` and `.github/`, write its `site.json`, and the same rules apply.

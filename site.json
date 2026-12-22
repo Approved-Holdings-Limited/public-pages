@@ -1,0 +1,14 @@
+{
+  "domain": "approved-holdings.com",
+  "kind": "company",
+  "owner": "a director of the company",
+  "every_page_must_say": [
+    "Approved Holdings Limited",
+    "Registered in England and Wales",
+    "11681620",
+    "36 Fifth Avenue, Havant, Hampshire, PO9 2PL"
+  ],
+  "never_say": ["jon-trading.com"],
+  "allowed_links": ["https://workbench.jon-trading.com/", "https://energy.jon-trading.com/", "https://global.jon-trading.com/"],
+  "required_files": ["index.html", "privacy.html", "404.html", "favicon.svg", "robots.txt", "sitemap.xml", "CNAME", ".nojekyll", "assets/og.png", ".well-known/security.txt"]
+}
