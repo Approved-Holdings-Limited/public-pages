@@ -14,6 +14,7 @@ import sys
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
 
 
 class Page(HTMLParser):
@@ -42,9 +43,12 @@ class Page(HTMLParser):
             self.ids.add(a["id"])
         if tag == "a" and a.get("href"):
             self.links.append(a["href"])
-        for key in ("src", "srcset", "poster"):
+        for key in ("src", "poster"):
             if a.get(key):
                 self.loads.append(a[key])
+        for candidate in re.split(r",\s+|(?<=\d[wx]),", a.get("srcset") or ""):  # "a.png 1x, b.png 2x"
+            if candidate.strip(" ,\n\t"):
+                self.loads.append(candidate.split()[0])
         if tag == "link" and a.get("href") and a.get("rel") != "canonical":
             self.loads.append(a["href"])
         if tag == "img" and "alt" not in a:
@@ -59,6 +63,15 @@ class Page(HTMLParser):
             self.title = (self.title or "") + data
         elif self._in is None:
             self.text.append(data)
+
+
+def local(domain: str, page: str, ref: str) -> tuple[str | None, str]:
+    """The site's own file that ref reaches from page, and its #section; None if it is another site's."""
+    url = urlsplit(urljoin(f"https://{domain}/{page}", ref))
+    if url.scheme != "https" or url.netloc.lower() != domain:
+        return None, ""
+    path = unquote(url.path).lstrip("/")
+    return (path + "index.html" if path == "" or path.endswith("/") else path), unquote(url.fragment)
 
 
 def check(root: Path, draft: bool) -> list[str]:
@@ -77,10 +90,12 @@ def check(root: Path, draft: bool) -> list[str]:
             found.append("security.txt: Expires is missing or in the past")
 
     pages = {}
-    for path in sorted(root.glob("*.html")):
+    for path in sorted(root.rglob("*.html")):  # every folder: GitHub Pages publishes them all
+        if ".git" in path.relative_to(root).parts:
+            continue
         page = Page()
         page.feed(path.read_text(encoding="utf-8"))
-        pages[path.name] = page
+        pages[path.relative_to(root).as_posix()] = page
     titles = {}
     for name, p in pages.items():
         text = re.sub(r"\s+", " ", " ".join(p.text))
@@ -107,21 +122,20 @@ def check(root: Path, draft: bool) -> list[str]:
         for load in p.loads:
             if load.startswith("MISSING-ALT:"):
                 found.append(f"{name}: image {load[12:]} has no alt attribute")
-            elif re.match(r"(https?:)?//", load):
+                continue
+            target, _ = local(facts["domain"], name, load)
+            if target is None:
                 found.append(f"{name}: loads {load} from another site; a public page loads only its own files")
-            elif not (root / load.lstrip("/").split("#")[0].split("?")[0]).is_file():
+            elif not (root / target).is_file():
                 found.append(f"{name}: {load} does not exist")
         for href in p.links:
-            if re.match(r"(https:|mailto:)", href):
-                continue
-            if href.startswith("http:"):
-                found.append(f"{name}: {href} is not https")
-                continue
-            target, _, frag = href.partition("#")
-            target = target.lstrip("./") or ("index.html" if href.startswith(("./", "/")) else name)
-            if target not in pages:
+            target, section = local(facts["domain"], name, href)
+            if target is None:
+                if not href.startswith(("https://", "mailto:")):
+                    found.append(f"{name}: {href} is not an https or mail link")
+            elif not (root / target).is_file():
                 found.append(f"{name}: link {href} goes nowhere")
-            elif frag and frag not in pages[target].ids:
+            elif section and target in pages and section not in pages[target].ids:
                 found.append(f"{name}: link {href} names a section that does not exist")
     for title, names in titles.items():
         if len(names) > 1:
