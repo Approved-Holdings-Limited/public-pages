@@ -1,5 +1,5 @@
 /* Layout idea: a company register entry. A reference strip on top, the statement on the left,
-   a clear globe on the right, one rule between sections. The registered particulars sit with
+   the Earth and a sun on the right, one rule between sections. The registered particulars sit with
    "Checking who we are", where a supplier looks for them. Change the tokens, not the rules. */
 @font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
@@ -61,9 +61,8 @@ h1{font:600 clamp(32px,4.6vw,50px)/1.1 var(--display);letter-spacing:-.012em;mar
 .btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .btn:hover{text-decoration:underline}
 
-/* Nothing goes in front of the globe. */
-.globe{position:relative;justify-self:center;width:min(100%,260px);aspect-ratio:1;border-radius:50%;background:linear-gradient(150deg,var(--brand-1),var(--brand-2))}
-.globe::before{content:"";position:absolute;z-index:-1;inset:-60%;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--glow),.42) 40%,rgba(var(--glow),.14) 66%,transparent)}
+/* The Earth in the company's colours, lit by a small sun. Nothing goes in front of either. */
+.globe{display:block;justify-self:center;width:100%;max-width:400px;height:auto}
 .particulars{background:var(--surface);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--lit);padding:24px 24px 16px}
 .particulars h3{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
 .particulars dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));column-gap:32px}
@@ -140,6 +139,6 @@ footer nav{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:12px}
   .cols,.doors{grid-template-columns:1fr;gap:28px}
   .apps{grid-template-columns:1fr;gap:12px}
   .invite{padding:32px 24px}
-  .globe{order:-1;justify-self:start;width:88px}
+  .globe{order:-1;justify-self:start;width:200px;margin:-16px 0 -8px -18px}
   .wrap{padding:0 20px}
 }
