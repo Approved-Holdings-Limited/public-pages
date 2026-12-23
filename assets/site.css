@@ -45,7 +45,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 
 /* The strip is the edge of the sun; its light falls on the page and the Earth below. */
 .ref{position:relative;background:radial-gradient(60% 160% at 50% 0,#fff3b8,var(--sun-1));color:var(--paper);border-radius:0 0 50% 50%/0 0 22px 22px;box-shadow:0 0 28px rgba(255,226,122,.55);font:400 13px/1.4 var(--mono)}
-.ref::after{content:"";position:absolute;z-index:-1;top:calc(100% - 32px);left:50%;width:max(100%,900px);height:210px;transform:translateX(-50%);background:url(corona.svg) center top/100% 100% no-repeat;opacity:.75;animation:corona 9s ease-in-out infinite alternate}
+.ref::after{content:"";position:absolute;z-index:-1;top:calc(100% - 32px);left:50%;width:max(100%,900px);height:230px;transform:translateX(-50%);background:url(corona.webp) center top/100% 100% no-repeat;opacity:.75;animation:corona 9s ease-in-out infinite alternate}
 @keyframes corona{from{opacity:.55}to{opacity:.85}} /* brighter than this and the menu below is hard to read */
 @media (prefers-reduced-motion:reduce){.ref::after{animation:none}}
 .ref .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:space-between;padding-top:10px;padding-bottom:20px}
@@ -65,7 +65,7 @@ h1{font:600 clamp(32px,4.6vw,50px)/1.1 var(--display);letter-spacing:-.012em;mar
 .btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .btn:hover{text-decoration:underline}
 
-/* The Earth in the company's colours, lit from above. Nothing goes in front of it. */
+/* The Earth in the company's colours, with lights where people live, lit from above. Nothing goes in front of it. */
 .globe{display:block;justify-self:center;width:100%;max-width:380px;height:auto}
 .particulars{background:var(--surface);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--lit);padding:24px 24px 16px}
 .particulars h3{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
